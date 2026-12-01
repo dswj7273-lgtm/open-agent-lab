@@ -32,7 +32,8 @@ public class CatalogStore {
             INSERT INTO roadmap (id, title, description, audience, position, published)
             VALUES (:id, :title, :description, :audience, :position, :published)
             ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title, description=EXCLUDED.description,
-                audience=EXCLUDED.audience, position=EXCLUDED.position, published=EXCLUDED.published
+                audience=EXCLUDED.audience, position=EXCLUDED.position, published=EXCLUDED.published,
+                updated_at=CURRENT_TIMESTAMP
             """).paramSource(roadmap).update();
     }
 
@@ -41,7 +42,7 @@ public class CatalogStore {
             INSERT INTO roadmap_stage (id, roadmap_id, title, description, position)
             VALUES (:id, :roadmapId, :title, :description, :position)
             ON CONFLICT (id) DO UPDATE SET roadmap_id=EXCLUDED.roadmap_id, title=EXCLUDED.title,
-                description=EXCLUDED.description, position=EXCLUDED.position
+                description=EXCLUDED.description, position=EXCLUDED.position, updated_at=CURRENT_TIMESTAMP
             """).paramSource(stage).update();
     }
 
@@ -49,7 +50,8 @@ public class CatalogStore {
         jdbc.sql("""
             INSERT INTO chapter (id, stage_id, title, position)
             VALUES (:id, :stageId, :title, :position)
-            ON CONFLICT (id) DO UPDATE SET stage_id=EXCLUDED.stage_id, title=EXCLUDED.title, position=EXCLUDED.position
+            ON CONFLICT (id) DO UPDATE SET stage_id=EXCLUDED.stage_id, title=EXCLUDED.title,
+                position=EXCLUDED.position, updated_at=CURRENT_TIMESTAMP
             """).paramSource(chapter).update();
     }
 
@@ -85,13 +87,13 @@ public class CatalogStore {
     public void saveArticleLinks(Knowledge knowledge) {
         jdbc.sql("DELETE FROM chapter_knowledge WHERE knowledge_id = :id").param("id", knowledge.id()).update();
         for (var placement : knowledge.placements()) {
-            jdbc.sql("INSERT INTO chapter_knowledge VALUES (:chapter, :id, :position)")
+            jdbc.sql("INSERT INTO chapter_knowledge (chapter_id, knowledge_id, position) VALUES (:chapter, :id, :position)")
                 .param("chapter", placement.chapterId()).param("id", knowledge.id())
                 .param("position", placement.position()).update();
         }
         jdbc.sql("DELETE FROM knowledge_relation WHERE knowledge_id = :id").param("id", knowledge.id()).update();
         for (var relation : knowledge.relations()) {
-            jdbc.sql("INSERT INTO knowledge_relation VALUES (:id, :related, :kind)")
+            jdbc.sql("INSERT INTO knowledge_relation (knowledge_id, related_id, kind) VALUES (:id, :related, :kind)")
                 .param("id", knowledge.id()).param("related", relation.relatedId())
                 .param("kind", relation.kind().name()).update();
         }
@@ -117,7 +119,8 @@ public class CatalogStore {
             INSERT INTO study_plan (id, roadmap_id, title, description, week, published)
             VALUES (:id, :roadmapId, :title, :description, :week, :published)
             ON CONFLICT (id) DO UPDATE SET roadmap_id=EXCLUDED.roadmap_id, title=EXCLUDED.title,
-                description=EXCLUDED.description, week=EXCLUDED.week, published=EXCLUDED.published
+                description=EXCLUDED.description, week=EXCLUDED.week, published=EXCLUDED.published,
+                updated_at=CURRENT_TIMESTAMP
             """).paramSource(plan).update();
     }
 
@@ -127,13 +130,13 @@ public class CatalogStore {
             VALUES (:id, :planId, :day, :title, :kindValue, :minutes, :instructions, :position)
             ON CONFLICT (id) DO UPDATE SET plan_id=EXCLUDED.plan_id, day=EXCLUDED.day, title=EXCLUDED.title,
                 kind=EXCLUDED.kind, minutes=EXCLUDED.minutes, instructions=EXCLUDED.instructions,
-                position=EXCLUDED.position
+                position=EXCLUDED.position, updated_at=CURRENT_TIMESTAMP
             """).param("id", task.id()).param("planId", task.planId()).param("day", task.day()).param("title", task.title())
             .param("minutes", task.minutes()).param("instructions", task.instructions()).param("position", task.position())
             .param("kindValue", task.kind().name()).update();
         jdbc.sql("DELETE FROM study_task_knowledge WHERE task_id = :id").param("id", task.id()).update();
         for (int position = 0; position < task.knowledgeIds().size(); position++) {
-            jdbc.sql("INSERT INTO study_task_knowledge VALUES (:id, :knowledge, :position)")
+            jdbc.sql("INSERT INTO study_task_knowledge (task_id, knowledge_id, position) VALUES (:id, :knowledge, :position)")
                 .param("id", task.id()).param("knowledge", task.knowledgeIds().get(position))
                 .param("position", position).update();
         }
@@ -145,7 +148,8 @@ public class CatalogStore {
             INSERT INTO practice_project (id, roadmap_id, title, summary, difficulty, position, markdown)
             VALUES (:id, :roadmapId, :title, :summary, :difficultyValue, :position, :markdown)
             ON CONFLICT (id) DO UPDATE SET roadmap_id=EXCLUDED.roadmap_id, title=EXCLUDED.title,
-                summary=EXCLUDED.summary, difficulty=EXCLUDED.difficulty, position=EXCLUDED.position, markdown=EXCLUDED.markdown
+                summary=EXCLUDED.summary, difficulty=EXCLUDED.difficulty, position=EXCLUDED.position,
+                markdown=EXCLUDED.markdown, updated_at=CURRENT_TIMESTAMP
             """).param("id", project.id()).param("roadmapId", project.roadmapId()).param("title", project.title())
             .param("summary", project.summary()).param("position", project.position())
             .param("difficultyValue", project.difficulty().name())
@@ -157,13 +161,14 @@ public class CatalogStore {
             INSERT INTO interview_question (id, title, category, difficulty, answer, short_answer)
             VALUES (:id, :title, :category, :difficultyValue, :answer, :shortAnswer)
             ON CONFLICT (id) DO UPDATE SET title=EXCLUDED.title, category=EXCLUDED.category,
-                difficulty=EXCLUDED.difficulty, answer=EXCLUDED.answer, short_answer=EXCLUDED.short_answer
+                difficulty=EXCLUDED.difficulty, answer=EXCLUDED.answer, short_answer=EXCLUDED.short_answer,
+                updated_at=CURRENT_TIMESTAMP
             """).param("id", question.id()).param("title", question.title()).param("category", question.category())
             .param("answer", question.answer()).param("shortAnswer", question.shortAnswer())
             .param("difficultyValue", question.difficulty().name()).update();
         jdbc.sql("DELETE FROM question_knowledge WHERE question_id = :id").param("id", question.id()).update();
         for (String knowledgeId : question.knowledgeIds()) {
-            jdbc.sql("INSERT INTO question_knowledge VALUES (:id, :knowledge)")
+            jdbc.sql("INSERT INTO question_knowledge (question_id, knowledge_id) VALUES (:id, :knowledge)")
                 .param("id", question.id()).param("knowledge", knowledgeId).update();
         }
     }
@@ -173,7 +178,8 @@ public class CatalogStore {
     public void save(Asset asset) {
         jdbc.sql("""
             INSERT INTO asset (name, media_type, content) VALUES (:name, :mediaType, :content)
-            ON CONFLICT (name) DO UPDATE SET media_type=EXCLUDED.media_type, content=EXCLUDED.content
+            ON CONFLICT (name) DO UPDATE SET media_type=EXCLUDED.media_type, content=EXCLUDED.content,
+                updated_at=CURRENT_TIMESTAMP
             """).paramSource(asset).update();
     }
 
@@ -204,12 +210,14 @@ public class CatalogStore {
     }
 
     public List<Plan> plans() {
-        return jdbc.sql("SELECT * FROM study_plan ORDER BY week, id").query(Plan.class).list();
+        return jdbc.sql("SELECT id, roadmap_id, title, description, week, published FROM study_plan ORDER BY week, id")
+            .query(Plan.class).list();
     }
 
     public List<Task> tasks() {
         return jdbc.sql("""
-            SELECT t.*, ARRAY(SELECT knowledge_id FROM study_task_knowledge WHERE task_id = t.id
+            SELECT t.id, t.plan_id, t.day, t.title, t.kind, t.minutes, t.instructions, t.position,
+                ARRAY(SELECT knowledge_id FROM study_task_knowledge WHERE task_id = t.id
                 ORDER BY position, knowledge_id) AS knowledge_ids
             FROM study_task t ORDER BY t.plan_id, t.day, t.position, t.id
             """).query(CAMEL).list().stream().map(row -> json.convertValue(row, Task.class)).toList();
@@ -260,7 +268,8 @@ public class CatalogStore {
 
     public List<Question> questions() {
         return jdbc.sql("""
-            SELECT q.*, ARRAY(SELECT knowledge_id FROM question_knowledge WHERE question_id=q.id
+            SELECT q.id, q.title, q.category, q.difficulty, q.answer, q.short_answer,
+                ARRAY(SELECT knowledge_id FROM question_knowledge WHERE question_id=q.id
                 ORDER BY knowledge_id) AS knowledge_ids FROM interview_question q ORDER BY q.id
             """).query(CAMEL).list().stream().map(row -> json.convertValue(row, Question.class)).toList();
     }

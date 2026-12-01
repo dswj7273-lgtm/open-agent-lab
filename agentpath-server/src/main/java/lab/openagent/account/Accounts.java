@@ -59,7 +59,7 @@ class Accounts {
     AccountMapper.Account login(AccountController.Login input) {
         var user = mapper.findByUsername(input.username());
         boolean matches = input.password().getBytes(StandardCharsets.UTF_8).length <= 72
-            && passwords.matches(input.password(), user == null ? dummyHash : user.passwordHash());
+            && passwords.matches(input.password(), user == null ? dummyHash : user.credentialHash());
         if (user == null || !matches) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "用户名或密码不正确");
         }

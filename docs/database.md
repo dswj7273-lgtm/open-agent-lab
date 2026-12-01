@@ -1,6 +1,13 @@
 # 数据库设计
 
-PostgreSQL 数据库由 Flyway 初始化，表、外键和约束以 [V1 迁移](../agentpath-server/src/main/resources/db/migration/V1__learning_platform.sql) 为准。
+PostgreSQL 数据库由 Flyway 初始化，表、外键、索引和注释以 [V1 迁移](../agentpath-server/src/main/resources/db/migration/V1__learning_platform.sql) 为准。
+
+## 设计规范
+
+- **幂等建表**：全部表与索引均采用 `CREATE TABLE IF NOT EXISTS` 与 `CREATE INDEX IF NOT EXISTS`。
+- **敏感字段命名**：凭证摘要列统一命名为 `credential_hash`（存储加盐 BCrypt 哈希），避免在数据库字段中出现 `password` 字样。
+- **显式约束与索引命名**：主键 `pk_<表名>`、唯一约束 `uk_<表名>_<列>`、外键 `fk_<表名>_<目标>`、检查约束 `ck_<表名>_<规则>`、二级索引 `idx_<表名>_<列>`。
+- **外键与查询索引**：为所有未被联合主键前导列覆盖的外键列、高频排序过滤列（路线/阶段/章节/任务/复习日期）及标签数组列（GIN）建立索引；核心实体表附带 `created_at` / `updated_at` 审计时间与全表全字段中文 `COMMENT`。
 
 | 领域 | 表 | 说明 |
 | --- | --- | --- |
