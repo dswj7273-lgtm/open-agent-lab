@@ -1,0 +1,10 @@
+{
+  "packageId": "open-agent-lab-starter",
+  "name": "open-agent-lab 基础学习资源",
+  "version": "1.0.0",
+  "edition": "starter",
+  "language": "zh-CN",
+  "schemaVersion": 1,
+  "author": "open-agent-lab",
+  "description": "Java Agent 学习路线、入门教程、两周学习计划、实战项目与面试题。"
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "llm",
+    "roadmapId": "java-agent",
+    "title": "大模型与 AI 基础",
+    "description": "建立大模型应用开发的基础概念，理解 Token、模型 API 和提示词。",
+    "position": 0
+  },
+  {
+    "id": "spring-ai",
+    "roadmapId": "java-agent",
+    "title": "Spring AI 应用开发",
+    "description": "使用 Java 构建模型调用、结构化输出和流式对话。",
+    "position": 1
+  },
+  {
+    "id": "rag",
+    "roadmapId": "java-agent",
+    "title": "企业级 RAG",
+    "description": "将文档转换成可检索的知识，并评估证据质量。",
+    "position": 2
+  },
+  {
+    "id": "agent",
+    "roadmapId": "java-agent",
+    "title": "Agent 核心技术",
+    "description": "定义工具边界，理解工作流、工具调用和状态管理。",
+    "position": 3
+  },
+  {
+    "id": "frontend",
+    "roadmapId": "java-agent",
+    "title": "前端与 AI 交互",
+    "description": "构建可取消、可重试的流式交互界面。",
+    "position": 4
+  },
+  {
+    "id": "engineering",
+    "roadmapId": "java-agent",
+    "title": "企业级工程化",
+    "description": "为模型应用建立评估、权限和可观测性。",
+    "position": 5
+  },
+  {
+    "id": "practice",
+    "roadmapId": "java-agent",
+    "title": "综合项目实战",
+    "description": "组合检索、问答和可控的工具调用。",
+    "position": 6
+  },
+  {
+    "id": "interview",
+    "roadmapId": "java-agent",
+    "title": "面试与求职准备",
+    "description": "用约束、决策和指标讲清楚项目。",
+    "position": 7
+  }
+]

@@ -1,0 +1,33 @@
+name: Compose smoke test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_PORT: 3081
+      COMPOSE_PROJECT_NAME: open-agent-lab-ci
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up -d --build --wait
+      - name: Verify platform workflows
+        run: python3 scripts/smoke-test.py
+      - name: Restart and verify persisted data
+        run: |
+          docker compose restart db server
+          docker compose up -d --wait
+          python3 scripts/smoke-test.py --verify-restart
+      - name: Print logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail 160
+      - name: Remove test instance
+        if: always()
+        run: docker compose down -v

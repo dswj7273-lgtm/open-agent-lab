@@ -1,0 +1,320 @@
+[
+  {
+    "id": "llm-and-tokens",
+    "title": "认识大语言模型与 Token",
+    "summary": "理解自回归生成、上下文窗口与模型调用的成本。",
+    "difficulty": "BASIC",
+    "minutes": 30,
+    "tags": [
+      "LLM",
+      "Token"
+    ],
+    "placements": [
+      {
+        "chapterId": "llm-intro",
+        "position": 0
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "prompt-design",
+        "kind": "RELATED"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "prompt-design",
+    "title": "设计可测试的 Prompt",
+    "summary": "用角色、约束和示例组织消息，验证输出是否符合任务。",
+    "difficulty": "BASIC",
+    "minutes": 35,
+    "tags": [
+      "Prompt",
+      "LLM"
+    ],
+    "placements": [
+      {
+        "chapterId": "llm-intro",
+        "position": 1
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "llm-and-tokens",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "spring-ai-chatclient",
+    "title": "使用 Spring AI ChatClient",
+    "summary": "把模型服务接入 Spring Boot，组织消息并映射结构化结果。",
+    "difficulty": "BASIC",
+    "minutes": 45,
+    "tags": [
+      "Spring AI",
+      "Java"
+    ],
+    "placements": [
+      {
+        "chapterId": "spring-ai-intro",
+        "position": 0
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "prompt-design",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "streaming-sse",
+    "title": "用 SSE 传输模型增量",
+    "summary": "定义增量、完成和错误事件，处理取消和断线。",
+    "difficulty": "BASIC",
+    "minutes": 40,
+    "tags": [
+      "SSE",
+      "Spring AI"
+    ],
+    "placements": [
+      {
+        "chapterId": "spring-ai-intro",
+        "position": 1
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "spring-ai-chatclient",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "embedding-basics",
+    "title": "Embedding 向量化原理",
+    "summary": "理解向量、余弦相似度、向量检索的语义边界。",
+    "difficulty": "INTERMEDIATE",
+    "minutes": 45,
+    "tags": [
+      "RAG",
+      "Embedding"
+    ],
+    "placements": [
+      {
+        "chapterId": "rag-intro",
+        "position": 0
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "llm-and-tokens",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "document-chunking",
+    "title": "文档切分与元数据",
+    "summary": "设计分块边界、来源定位和可复现的切分策略。",
+    "difficulty": "INTERMEDIATE",
+    "minutes": 40,
+    "tags": [
+      "RAG",
+      "文档处理"
+    ],
+    "placements": [
+      {
+        "chapterId": "rag-intro",
+        "position": 1
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "embedding-basics",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "retrieval-evaluation",
+    "title": "检索评估与重排序",
+    "summary": "用固定问题集比较召回策略并记录检索失败。",
+    "difficulty": "INTERMEDIATE",
+    "minutes": 50,
+    "tags": [
+      "RAG",
+      "评估"
+    ],
+    "placements": [
+      {
+        "chapterId": "rag-intro",
+        "position": 2
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "document-chunking",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "tool-calling",
+    "title": "Tool Calling 与工具契约",
+    "summary": "为模型提供可验证的工具参数、返回结果与失败处理。",
+    "difficulty": "INTERMEDIATE",
+    "minutes": 45,
+    "tags": [
+      "Agent",
+      "Tool Calling"
+    ],
+    "placements": [
+      {
+        "chapterId": "agent-intro",
+        "position": 0
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "spring-ai-chatclient",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "agent-workflows",
+    "title": "Agent 状态与工作流",
+    "summary": "用显式状态组织检索、判断和生成步骤。",
+    "difficulty": "INTERMEDIATE",
+    "minutes": 45,
+    "tags": [
+      "Agent",
+      "工作流"
+    ],
+    "placements": [
+      {
+        "chapterId": "agent-intro",
+        "position": 1
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "tool-calling",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "react-streaming",
+    "title": "React 流式消息与取消",
+    "summary": "用类型化事件维护增量消息、错误和取消状态。",
+    "difficulty": "BASIC",
+    "minutes": 35,
+    "tags": [
+      "React",
+      "TypeScript",
+      "SSE"
+    ],
+    "placements": [
+      {
+        "chapterId": "frontend-intro",
+        "position": 0
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "streaming-sse",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "observability",
+    "title": "构建可观测的模型调用",
+    "summary": "用结构化数据记录调用延迟、用量和评估结果。",
+    "difficulty": "INTERMEDIATE",
+    "minutes": 40,
+    "tags": [
+      "可观测性",
+      "评估"
+    ],
+    "placements": [
+      {
+        "chapterId": "engineering-intro",
+        "position": 0
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "retrieval-evaluation",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "technical-support-design",
+    "title": "拆解企业技术支持助手",
+    "summary": "按知识检索、工具调用和回答验收拆解实战交付。",
+    "difficulty": "ADVANCED",
+    "minutes": 50,
+    "tags": [
+      "项目设计",
+      "RAG",
+      "Agent"
+    ],
+    "placements": [
+      {
+        "chapterId": "practice-intro",
+        "position": 0
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "agent-workflows",
+        "kind": "PREREQUISITE"
+      },
+      {
+        "relatedId": "observability",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  },
+  {
+    "id": "agent-interview",
+    "title": "讲清楚你的 Agent 项目",
+    "summary": "按业务约束、方案选择、证据与取舍组织面试回答。",
+    "difficulty": "BASIC",
+    "minutes": 30,
+    "tags": [
+      "面试",
+      "系统设计"
+    ],
+    "placements": [
+      {
+        "chapterId": "interview-intro",
+        "position": 0
+      }
+    ],
+    "relations": [
+      {
+        "relatedId": "technical-support-design",
+        "kind": "PREREQUISITE"
+      }
+    ],
+    "published": true
+  }
+]

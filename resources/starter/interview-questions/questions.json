@@ -1,0 +1,79 @@
+[
+  {
+    "id": "tokens",
+    "title": "Token、上下文窗口与输出上限有什么关系？",
+    "category": "LLM",
+    "difficulty": "BASIC",
+    "answer": "Token 是模型输入和输出的计量单位。上下文窗口约束推理时可利用的序列长度，应用应按服务契约为输出预留空间，并对输入做截断或摘要。输出上限可以控制成本和延迟。",
+    "shortAnswer": "Token 是计量单位，上下文窗口是容量，输出上限约束本次生成。",
+    "knowledgeIds": [
+      "llm-and-tokens"
+    ]
+  },
+  {
+    "id": "prompt-regression",
+    "title": "如何验证 Prompt 的修改没有导致回归？",
+    "category": "LLM",
+    "difficulty": "INTERMEDIATE",
+    "answer": "建立覆盖正常、边界及异常输入的评估集，固定模型和采样设置，比较格式通过率、业务准确率与失败案例。",
+    "shortAnswer": "固定数据集和模型参数，按可复现指标比较版本。",
+    "knowledgeIds": [
+      "prompt-design"
+    ]
+  },
+  {
+    "id": "chat-client",
+    "title": "结构化输出成功后还需要哪些验证？",
+    "category": "Spring AI",
+    "difficulty": "BASIC",
+    "answer": "解析成功仅代表结构可读取。应用还需要校验必填字段、业务枚举、数值范围和权限约束，处理空结果并保留诊断信息。",
+    "shortAnswer": "校验必填字段、业务规则和权限，对失败提供可观测的反馈。",
+    "knowledgeIds": [
+      "spring-ai-chatclient"
+    ]
+  },
+  {
+    "id": "embedding",
+    "title": "切换 Embedding 模型时如何迁移向量索引？",
+    "category": "RAG",
+    "difficulty": "INTERMEDIATE",
+    "answer": "使用新模型为原始内容重建新索引。体积允许时并行运行并评估召回，切换查询模型与索引路由，保留旧索引做回滚。",
+    "shortAnswer": "双索引重算，评估后同步切换查询模型和向量索引。",
+    "knowledgeIds": [
+      "embedding-basics"
+    ]
+  },
+  {
+    "id": "retrieval",
+    "title": "为什么要分别评估检索和生成？",
+    "category": "RAG",
+    "difficulty": "INTERMEDIATE",
+    "answer": "检索评估检查候选证据是否存在和排序是否正确。生成评估检查是否利用了证据以及回答是否可追溯。分层指标可以定位片段缺失还是生成阶段遗漏。",
+    "shortAnswer": "分别衡量证据覆盖和回答可信度，便于定位失败节点。",
+    "knowledgeIds": [
+      "retrieval-evaluation"
+    ]
+  },
+  {
+    "id": "agent-tools",
+    "title": "工具参数由谁校验，如何处理工具失败？",
+    "category": "Agent",
+    "difficulty": "INTERMEDIATE",
+    "answer": "应用按工具契约校验参数和访问范围。调用应有明确的超时与次数上限，失败返回结构化信息。工作流选择停止、重试或返回需要补充的信息。",
+    "shortAnswer": "应用校验，按有界重试和错误契约收敛。",
+    "knowledgeIds": [
+      "tool-calling"
+    ]
+  },
+  {
+    "id": "sse-errors",
+    "title": "SSE 流开始发送后如何报告生成错误？",
+    "category": "Java",
+    "difficulty": "INTERMEDIATE",
+    "answer": "流开始后 HTTP 状态通常已经发送。服务用协议定义的错误事件传递错误类型，应用停止拼接增量并进入失败状态。",
+    "shortAnswer": "用流内错误事件描述错误，结束流并更新客户端状态。",
+    "knowledgeIds": [
+      "streaming-sse"
+    ]
+  }
+]

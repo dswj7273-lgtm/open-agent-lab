@@ -1,0 +1,10 @@
+[
+  {
+    "id": "java-agent",
+    "title": "Java → Agent 全栈开发",
+    "audience": "Java 开发者",
+    "description": "从一次大模型调用出发，逐步完成可评估、可部署的 Agent 应用。",
+    "position": 0,
+    "published": true
+  }
+]

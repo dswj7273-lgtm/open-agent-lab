@@ -1,0 +1,171 @@
+[
+  {
+    "id": "task-01",
+    "planId": "week-1",
+    "day": 1,
+    "title": "认识大语言模型与 Token",
+    "kind": "READ",
+    "minutes": 30,
+    "instructions": "阅读自回归生成和 Token 计量，计算一个请求的上下文预算。",
+    "position": 0,
+    "knowledgeIds": [
+      "llm-and-tokens"
+    ]
+  },
+  {
+    "id": "task-02",
+    "planId": "week-1",
+    "day": 1,
+    "title": "编写第一个可测试的 Prompt",
+    "kind": "CODE",
+    "minutes": 35,
+    "instructions": "为工单分类编写指令和四条可重复执行的验证样例。",
+    "position": 1,
+    "knowledgeIds": [
+      "prompt-design"
+    ]
+  },
+  {
+    "id": "task-03",
+    "planId": "week-1",
+    "day": 1,
+    "title": "走读 Spring AI ChatClient 示例",
+    "kind": "CODE",
+    "minutes": 25,
+    "instructions": "写下系统消息、用户消息和结果映射的调用顺序。",
+    "position": 2,
+    "knowledgeIds": [
+      "spring-ai-chatclient"
+    ]
+  },
+  {
+    "id": "task-04",
+    "planId": "week-1",
+    "day": 1,
+    "title": "复盘大模型基础面试题",
+    "kind": "REVIEW",
+    "minutes": 15,
+    "instructions": "在面试题库回答 Token 和上下文窗口相关问题，然后对照参考答案。",
+    "position": 3,
+    "knowledgeIds": [
+      "llm-and-tokens"
+    ]
+  },
+  {
+    "id": "task-05",
+    "planId": "week-1",
+    "day": 2,
+    "title": "练习结构化输出",
+    "kind": "CODE",
+    "minutes": 45,
+    "instructions": "为模型结果定义 Java record，并验证不合法的枚举。",
+    "position": 4,
+    "knowledgeIds": [
+      "spring-ai-chatclient"
+    ]
+  },
+  {
+    "id": "task-06",
+    "planId": "week-1",
+    "day": 3,
+    "title": "定义 SSE 事件协议",
+    "kind": "READ",
+    "minutes": 40,
+    "instructions": "为增量、完成及流中错误列出事件内容。",
+    "position": 5,
+    "knowledgeIds": [
+      "streaming-sse"
+    ]
+  },
+  {
+    "id": "task-07",
+    "planId": "week-1",
+    "day": 4,
+    "title": "连接 React 消息界面",
+    "kind": "CODE",
+    "minutes": 40,
+    "instructions": "实现增量拼接、取消请求和过期事件隔离。",
+    "position": 6,
+    "knowledgeIds": [
+      "react-streaming"
+    ]
+  },
+  {
+    "id": "task-08",
+    "planId": "week-1",
+    "day": 5,
+    "title": "回顾流式应用边界",
+    "kind": "REVIEW",
+    "minutes": 20,
+    "instructions": "区分模型延迟、代理缓冲和前端渲染延迟。",
+    "position": 7,
+    "knowledgeIds": [
+      "streaming-sse"
+    ]
+  },
+  {
+    "id": "task-09",
+    "planId": "week-2",
+    "day": 1,
+    "title": "学习 Embedding 向量化原理",
+    "kind": "READ",
+    "minutes": 45,
+    "instructions": "读懂向量归一化，设计一个关键词与语义相似的对照样例。",
+    "position": 8,
+    "knowledgeIds": [
+      "embedding-basics"
+    ]
+  },
+  {
+    "id": "task-10",
+    "planId": "week-2",
+    "day": 2,
+    "title": "实现文档切分实战",
+    "kind": "CODE",
+    "minutes": 40,
+    "instructions": "对一篇含标题和代码块的文档做两种切分并保留来源。",
+    "position": 9,
+    "knowledgeIds": [
+      "document-chunking"
+    ]
+  },
+  {
+    "id": "task-11",
+    "planId": "week-2",
+    "day": 3,
+    "title": "准备检索评估集",
+    "kind": "CODE",
+    "minutes": 50,
+    "instructions": "为五条真实查询人工标注相关片段。",
+    "position": 10,
+    "knowledgeIds": [
+      "retrieval-evaluation"
+    ]
+  },
+  {
+    "id": "task-12",
+    "planId": "week-2",
+    "day": 4,
+    "title": "复习 RAG 面试题",
+    "kind": "REVIEW",
+    "minutes": 20,
+    "instructions": "回答更换 Embedding 模型和检索评估两道题。",
+    "position": 11,
+    "knowledgeIds": [
+      "embedding-basics"
+    ]
+  },
+  {
+    "id": "task-13",
+    "planId": "week-2",
+    "day": 5,
+    "title": "练习记录检索指标",
+    "kind": "CODE",
+    "minutes": 35,
+    "instructions": "保存 Recall@5、MRR 与耗时，再对比重排序配置。",
+    "position": 12,
+    "knowledgeIds": [
+      "observability"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "id": "week-1",
+    "roadmapId": "java-agent",
+    "title": "第 1 周 · 从大模型到 Spring AI",
+    "description": "掌握模型调用、消息结构和流式响应。",
+    "week": 1,
+    "published": true
+  },
+  {
+    "id": "week-2",
+    "roadmapId": "java-agent",
+    "title": "第 2 周 · 企业级 RAG 入门",
+    "description": "构建第一个可评估的检索链路。",
+    "week": 2,
+    "published": true
+  }
+]
