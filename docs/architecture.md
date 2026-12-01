@@ -23,4 +23,4 @@ flowchart LR
 
 JWT 使用数据库安装记录中的密钥签名，通过 HttpOnly、SameSite=Strict Cookie 传递。写接口要求同源应用发送 `X-OAL-Request: open-agent-lab` 请求头。生产 HTTPS 部署可打开 Secure Cookie。图片以受限格式保存在数据库，在同一事务中安装课程附件，数据库备份一并包含图片。
 
-后续可独立增加 Spring AI 模块，并在 PostgreSQL 引入 pgvector。Java 学习路线由资源数据定义，目录和任务接口可支持新增其他路线。
+后续可独立增加模型接入与实验模块，并在 PostgreSQL 引入 pgvector。Python Agent 学习路线由资源数据定义，目录和任务接口可支持新增其他路线。

@@ -2,37 +2,49 @@
   {
     "id": "llm-intro",
     "stageId": "llm",
-    "title": "大模型工作方式",
+    "title": "模型原理与上下文工程",
     "position": 0
   },
   {
-    "id": "spring-ai-intro",
-    "stageId": "spring-ai",
-    "title": "模型调用与流式响应",
+    "id": "python-basics-intro",
+    "stageId": "python-agent-basics",
+    "title": "后端转 Python 速通与流式服务",
     "position": 0
   },
   {
     "id": "rag-intro",
     "stageId": "rag",
-    "title": "向量检索与上下文",
+    "title": "向量检索、切分与评估",
     "position": 0
   },
   {
-    "id": "agent-intro",
+    "id": "rag-enterprise",
+    "stageId": "rag",
+    "title": "混合检索、权限隔离与 Agentic RAG",
+    "position": 1
+  },
+  {
+    "id": "agent-protocols",
     "stageId": "agent",
-    "title": "工具、状态与工作流",
+    "title": "工具契约、MCP 与 Agent Skills",
     "position": 0
+  },
+  {
+    "id": "agent-orchestration",
+    "stageId": "agent",
+    "title": "LangGraph 编排、记忆与 Harness 工程",
+    "position": 1
   },
   {
     "id": "frontend-intro",
     "stageId": "frontend",
-    "title": "流式交互",
+    "title": "流式交互与 AG-UI 范式",
     "position": 0
   },
   {
     "id": "engineering-intro",
     "stageId": "engineering",
-    "title": "评估与可观测性",
+    "title": "安全沙箱、观测追踪与全链路评估",
     "position": 0
   },
   {

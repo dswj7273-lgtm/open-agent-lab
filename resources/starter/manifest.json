@@ -1,10 +1,10 @@
 {
   "packageId": "open-agent-lab-starter",
-  "name": "open-agent-lab 基础学习资源",
-  "version": "1.0.0",
+  "name": "open-agent-lab Python Agent 基础学习资源",
+  "version": "2.0.2",
   "edition": "starter",
   "language": "zh-CN",
   "schemaVersion": 1,
   "author": "open-agent-lab",
-  "description": "Java Agent 学习路线、入门教程、两周学习计划、实战项目与面试题。"
+  "description": "面向后端开发者的现代 Python Agent 学习路线、四周学习计划、实战项目与面试题。"
 }

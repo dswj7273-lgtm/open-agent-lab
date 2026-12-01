@@ -30,13 +30,12 @@ class PackageController implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments arguments) throws IOException {
         installBundled("starter");
-        installBundled("starter-python");
     }
 
     private void installBundled(String directory) throws IOException {
         var files = format.bundledFiles(directory);
         var manifest = format.manifest(files);
-        if (!transactions.isInstalled(manifest.packageId())) {
+        if (transactions.needsBootstrap(manifest.packageId(), manifest.version())) {
             transactions.install(format.decode(files, manifest), digest(files), true);
         }
     }

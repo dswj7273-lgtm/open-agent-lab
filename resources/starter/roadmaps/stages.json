@@ -1,58 +1,58 @@
 [
   {
     "id": "llm",
-    "roadmapId": "java-agent",
-    "title": "大模型与 AI 基础",
-    "description": "建立大模型应用开发的基础概念，理解 Token、模型 API 和提示词。",
+    "roadmapId": "python-agent",
+    "title": "大模型与上下文工程",
+    "description": "理解 Token、推理模型与思考预算，建立可测试的 Prompt 与上下文工程策略。",
     "position": 0
   },
   {
-    "id": "spring-ai",
-    "roadmapId": "java-agent",
-    "title": "Spring AI 应用开发",
-    "description": "使用 Java 构建模型调用、结构化输出和流式对话。",
+    "id": "python-agent-basics",
+    "roadmapId": "python-agent",
+    "title": "Python Agent 工程基础",
+    "description": "面向后端开发者的 Python 速通，掌握结构化校验、FastAPI 流式服务与原生 Agent Loop。",
     "position": 1
   },
   {
     "id": "rag",
-    "roadmapId": "java-agent",
-    "title": "企业级 RAG",
-    "description": "将文档转换成可检索的知识，并评估证据质量。",
+    "roadmapId": "python-agent",
+    "title": "现代 RAG 与 Agentic RAG",
+    "description": "构建从向量切分、混合检索到权限隔离与 Agentic 多跳检索的知识引擎。",
     "position": 2
   },
   {
     "id": "agent",
-    "roadmapId": "java-agent",
-    "title": "Agent 核心技术",
-    "description": "定义工具边界，理解工作流、工具调用和状态管理。",
+    "roadmapId": "python-agent",
+    "title": "Agent 协议栈与 LangGraph 编排",
+    "description": "掌握 Tool Calling、MCP、Agent Skills、LangGraph 状态图、记忆架构与 Harness / A2A。",
     "position": 3
   },
   {
     "id": "frontend",
-    "roadmapId": "java-agent",
-    "title": "前端与 AI 交互",
-    "description": "构建可取消、可重试的流式交互界面。",
+    "roadmapId": "python-agent",
+    "title": "前端与 Agent 交互",
+    "description": "构建支持流式取消、思考过程、工具状态与人工审批的 AG-UI 交互界面。",
     "position": 4
   },
   {
     "id": "engineering",
-    "roadmapId": "java-agent",
-    "title": "企业级工程化",
-    "description": "为模型应用建立评估、权限和可观测性。",
+    "roadmapId": "python-agent",
+    "title": "安全、可观测与 AgenticOps",
+    "description": "建立防注入护栏、沙箱执行隔离、OpenTelemetry GenAI 追踪与全链路自动评估。",
     "position": 5
   },
   {
     "id": "practice",
-    "roadmapId": "java-agent",
+    "roadmapId": "python-agent",
     "title": "综合项目实战",
-    "description": "组合检索、问答和可控的工具调用。",
+    "description": "基于 FastAPI、pgvector、MCP 与 LangGraph 交付端到端可观测项目。",
     "position": 6
   },
   {
     "id": "interview",
-    "roadmapId": "java-agent",
-    "title": "面试与求职准备",
-    "description": "用约束、决策和指标讲清楚项目。",
+    "roadmapId": "python-agent",
+    "title": "面试与系统设计",
+    "description": "围绕协议分层、状态机选型、安全边界与评估指标讲清楚 Agent 项目。",
     "position": 7
   }
 ]

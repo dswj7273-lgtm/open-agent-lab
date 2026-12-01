@@ -19,8 +19,8 @@ assets/diagram.png
 
 ~~~json
 {
-  "packageId": "open-agent-lab-java-full",
-  "name": "Java Agent 全栈学习资源",
+  "packageId": "open-agent-lab-python-full",
+  "name": "Python Agent 全栈学习资源",
   "version": "1.0.0",
   "edition": "full",
   "language": "zh-CN",
@@ -35,7 +35,7 @@ assets/diagram.png
 - 使用 `starter`、`full` 或 `custom` 标识版本类型。版本号由三个非负整数构成。
 - 以索引数组逐项描述内容。知识点和项目的 Markdown 使用 UTF-8 编码。示例字段可在 [starter 资源目录](../resources/starter/)中查看。
 - 更新资源时保留资源 ID。发布增量时提高版本号，携带有变化的内容条目及其当前关联即可。未包含的条目会保留。条目引用可指向数据库中已有的内容。
-- 内置的 [Python 补充课](../resources/starter-python/)复用基础课程的章节和周计划。应用按依赖顺序首次安装这两个资源包，已有实例升级时会补装缺少的包。
+- 内置基础资源统一打包在 [starter 资源目录](../resources/starter/)，应用首次启动时自动安装。
 - Markdown 图片可写为 `![标注](assets/diagram.png)`。同名图片会由新资源内容更新，需保留多个版本时请使用不同文件名。
 - ZIP 最大 16 MB，解压总量最大 48 MB，最多 1,500 个条目。图片支持 PNG、JPEG、GIF 和 WebP，单文件最大 3 MB。资源路径只能包含英文字母、数字、点、下划线、短横线及斜杠。
 - 同一包 ID 和版本且内容相同，导入记录会显示跳过。相同版本的不同内容应升级版本号。导入失败时回滚目录变更并写入失败记录。

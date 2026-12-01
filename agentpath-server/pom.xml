@@ -44,14 +44,6 @@
                     <include>assets/*.webp</include>
                 </includes>
             </resource>
-            <resource>
-                <directory>../resources/starter-python</directory>
-                <targetPath>starter-python</targetPath>
-                <includes>
-                    <include>**/*.json</include>
-                    <include>**/*.md</include>
-                </includes>
-            </resource>
         </resources>
     </build>
 </project>

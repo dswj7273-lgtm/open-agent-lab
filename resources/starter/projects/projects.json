@@ -1,33 +1,33 @@
 [
   {
     "id": "chat-assistant",
-    "roadmapId": "java-agent",
-    "title": "AI 智能聊天助手",
-    "summary": "使用 Spring AI 和 SSE 实现多轮对话、流式输出与会话管理。",
+    "roadmapId": "python-agent",
+    "title": "FastAPI + SSE 智能聊天助手",
+    "summary": "使用 Python FastAPI、Pydantic 与 PostgreSQL 实现多轮对话、上下文压缩与流式输出。",
     "difficulty": "BASIC",
     "position": 0
   },
   {
     "id": "rag-knowledge-base",
-    "roadmapId": "java-agent",
-    "title": "企业级 RAG 知识库",
-    "summary": "实现文档入库、混合检索、重排序和引用问答。",
+    "roadmapId": "python-agent",
+    "title": "混合检索与权限隔离 RAG 知识库",
+    "summary": "实现文档入库、BM25 + pgvector RRF 混合检索、ACL 权限过滤和引用问答。",
     "difficulty": "INTERMEDIATE",
     "position": 1
   },
   {
     "id": "multi-tool-agent",
-    "roadmapId": "java-agent",
-    "title": "多工具智能 Agent",
-    "summary": "将只读工具、状态与重试约束组织成多步骤流程。",
+    "roadmapId": "python-agent",
+    "title": "LangGraph + MCP 多工具智能 Agent",
+    "summary": "基于 LangGraph、FastMCP 与 interrupt() 人工审批构建可控、可断点恢复的工作流。",
     "difficulty": "INTERMEDIATE",
     "position": 2
   },
   {
     "id": "technical-support-assistant",
-    "roadmapId": "java-agent",
-    "title": "企业技术支持智能助手",
-    "summary": "组合产品版本、历史故障和技术文档，给出可追溯的排查建议。",
+    "roadmapId": "python-agent",
+    "title": "企业技术支持智能助手（端到端）",
+    "summary": "组合 Agentic RAG、ACL、MCP 工具、AG-UI 审批交互与 OpenTelemetry 评估交付生产闭环。",
     "difficulty": "ADVANCED",
     "position": 3
   }

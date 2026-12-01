@@ -3,10 +3,10 @@
     "id": "task-01",
     "planId": "week-1",
     "day": 1,
-    "title": "认识大语言模型与 Token",
+    "title": "认识大模型、Token 与推理预算",
     "kind": "READ",
     "minutes": 30,
-    "instructions": "阅读自回归生成和 Token 计量，计算一个请求的上下文预算。",
+    "instructions": "阅读自回归生成、Token 计量与思考预算，计算一个含推理消耗的上下文预算。",
     "position": 0,
     "knowledgeIds": [
       "llm-and-tokens"
@@ -29,13 +29,13 @@
     "id": "task-03",
     "planId": "week-1",
     "day": 1,
-    "title": "走读 Spring AI ChatClient 示例",
-    "kind": "CODE",
-    "minutes": 25,
-    "instructions": "写下系统消息、用户消息和结果映射的调用顺序。",
+    "title": "梳理 Context Engineering 与 Caching",
+    "kind": "READ",
+    "minutes": 30,
+    "instructions": "对照 Write/Select/Compress/Isolate 四法则，检查请求前缀是否有利于 KV Cache 命中。",
     "position": 2,
     "knowledgeIds": [
-      "spring-ai-chatclient"
+      "context-engineering"
     ]
   },
   {
@@ -45,62 +45,142 @@
     "title": "复盘大模型基础面试题",
     "kind": "REVIEW",
     "minutes": 15,
-    "instructions": "在面试题库回答 Token 和上下文窗口相关问题，然后对照参考答案。",
+    "instructions": "在面试题库回答 Token 预算与 Prompt Caching 相关问题，然后对照参考答案。",
     "position": 3,
     "knowledgeIds": [
-      "llm-and-tokens"
+      "llm-and-tokens",
+      "context-engineering"
+    ]
+  },
+  {
+    "id": "python-week-1-day-1",
+    "planId": "week-1",
+    "day": 1,
+    "title": "Python 环境与模型 JSON",
+    "kind": "CODE",
+    "minutes": 20,
+    "instructions": "创建虚拟环境并运行请求和模拟响应脚本。验收：打印请求 JSON、助手文本与总 Token，中文字符可读。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-llm-json"
     ]
   },
   {
     "id": "task-05",
     "planId": "week-1",
     "day": 2,
-    "title": "练习结构化输出",
+    "title": "后端转 Python 工程速通",
     "kind": "CODE",
-    "minutes": 45,
-    "instructions": "为模型结果定义 Java record，并验证不合法的枚举。",
+    "minutes": 40,
+    "instructions": "用 uv 初始化项目心智，运行异步并发与 TypedDict 示例脚本并对比 Java record 与 Pydantic。",
     "position": 4,
     "knowledgeIds": [
-      "spring-ai-chatclient"
+      "python-fast-track"
+    ]
+  },
+  {
+    "id": "task-24",
+    "planId": "week-1",
+    "day": 2,
+    "title": "部署本地大模型并调用兼容接口",
+    "kind": "CODE",
+    "minutes": 35,
+    "instructions": "对比 Ollama、llama.cpp 与 vLLM 选型，估算目标量化模型显存，并运行 OpenAI 兼容请求校验脚本。",
+    "position": 5,
+    "knowledgeIds": [
+      "local-llm-deployment"
+    ]
+  },
+  {
+    "id": "python-week-1-day-2",
+    "planId": "week-1",
+    "day": 2,
+    "title": "Python 结构化输出校验",
+    "kind": "CODE",
+    "minutes": 25,
+    "instructions": "用 dataclass 实现工单分类结果并了解 Pydantic v2 映射，运行合法、缺少字段和非法分类样例。验收：只有合法结果通过。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-structured-output"
     ]
   },
   {
     "id": "task-06",
     "planId": "week-1",
     "day": 3,
-    "title": "定义 SSE 事件协议",
+    "title": "定义 FastAPI SSE 事件协议",
     "kind": "READ",
-    "minutes": 40,
-    "instructions": "为增量、完成及流中错误列出事件内容。",
+    "minutes": 35,
+    "instructions": "走读 FastAPI StreamingResponse 示例，列出 delta、done 与流中 error 事件及取消处理方式。",
     "position": 5,
     "knowledgeIds": [
-      "streaming-sse"
+      "fastapi-streaming-sse"
+    ]
+  },
+  {
+    "id": "python-week-1-day-3",
+    "planId": "week-1",
+    "day": 3,
+    "title": "Python 解析 SSE 流",
+    "kind": "CODE",
+    "minutes": 25,
+    "instructions": "写入本地 SSE 夹具，再逐行拼接 delta。验收：两个增量按顺序合成完整文本，收到 done 后结束。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-sse-events"
     ]
   },
   {
     "id": "task-07",
     "planId": "week-1",
     "day": 4,
-    "title": "连接 React 消息界面",
+    "title": "手写最小原生 Agent Loop",
     "kind": "CODE",
     "minutes": 40,
-    "instructions": "实现增量拼接、取消请求和过期事件隔离。",
+    "instructions": "运行 40 行原生循环脚本并加入死循环 Mock 模型，验证 max_steps 熔断生效。",
     "position": 6,
     "knowledgeIds": [
-      "react-streaming"
+      "native-agent-loop"
+    ]
+  },
+  {
+    "id": "python-week-1-day-4",
+    "planId": "week-1",
+    "day": 4,
+    "title": "用 Python 验证前端流式协议",
+    "kind": "CODE",
+    "minutes": 20,
+    "instructions": "沿用流式 SSE 事件契约，为 Python 解析器加入多行 data 和错误事件夹具。验收：多行内容保留换行，error 不被当成正文。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-sse-events"
     ]
   },
   {
     "id": "task-08",
     "planId": "week-1",
     "day": 5,
-    "title": "回顾流式应用边界",
+    "title": "回顾流式接口与原生循环边界",
     "kind": "REVIEW",
     "minutes": 20,
-    "instructions": "区分模型延迟、代理缓冲和前端渲染延迟。",
+    "instructions": "在面试题库复盘结构化输出校验与 SSE 流中错误上报两道题。",
     "position": 7,
     "knowledgeIds": [
-      "streaming-sse"
+      "fastapi-streaming-sse",
+      "native-agent-loop"
+    ]
+  },
+  {
+    "id": "python-week-1-day-5",
+    "planId": "week-1",
+    "day": 5,
+    "title": "Python Prompt 回归练习",
+    "kind": "CODE",
+    "minutes": 20,
+    "instructions": "把三条工单输出写成 JSONL，用校验器逐条核验并统计通过数。验收：坏样例被记录，后续样例仍被执行。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-structured-output"
     ]
   },
   {
@@ -117,6 +197,19 @@
     ]
   },
   {
+    "id": "python-week-2-day-1",
+    "planId": "week-2",
+    "day": 1,
+    "title": "Python 实现余弦相似度和 Top-K",
+    "kind": "CODE",
+    "minutes": 25,
+    "instructions": "为三条固定向量计算余弦相似度并排序。验收：相同向量排第一、正交向量得分为零，零向量被拒绝。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-vector-search"
+    ]
+  },
+  {
     "id": "task-10",
     "planId": "week-2",
     "day": 2,
@@ -130,42 +223,227 @@
     ]
   },
   {
+    "id": "python-week-2-day-2",
+    "planId": "week-2",
+    "day": 2,
+    "title": "Python 为文档切片保留来源",
+    "kind": "CODE",
+    "minutes": 25,
+    "instructions": "为两段文本生成带 source、start、end 的重叠切片。验收：任一切片都能用原始文档和偏移量精确还原。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-document-chunking"
+    ]
+  },
+  {
     "id": "task-11",
     "planId": "week-2",
     "day": 3,
     "title": "准备检索评估集",
     "kind": "CODE",
     "minutes": 50,
-    "instructions": "为五条真实查询人工标注相关片段。",
+    "instructions": "为五条真实查询人工标注相关片段，比较重排序前后差异。",
     "position": 10,
     "knowledgeIds": [
       "retrieval-evaluation"
     ]
   },
   {
+    "id": "python-week-2-day-3",
+    "planId": "week-2",
+    "day": 3,
+    "title": "Python 对照检索评估指标",
+    "kind": "CODE",
+    "minutes": 25,
+    "instructions": "准备固定标注和两组排名，运行 Recall@K 和 MRR 对照。验收：能解释同一召回率下 MRR 为什么不同。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-retrieval-eval"
+    ]
+  },
+  {
     "id": "task-12",
     "planId": "week-2",
     "day": 4,
-    "title": "复习 RAG 面试题",
-    "kind": "REVIEW",
-    "minutes": 20,
-    "instructions": "回答更换 Embedding 模型和检索评估两道题。",
+    "title": "实现混合检索与 ACL 权限过滤",
+    "kind": "CODE",
+    "minutes": 45,
+    "instructions": "运行 RRF 融合与角色过滤脚本，验证检索前过滤如何防止越权召回。",
     "position": 11,
     "knowledgeIds": [
-      "embedding-basics"
+      "hybrid-search-acl-rag"
+    ]
+  },
+  {
+    "id": "python-week-2-day-4",
+    "planId": "week-2",
+    "day": 4,
+    "title": "用 Python 定位 RAG 失败样例",
+    "kind": "CODE",
+    "minutes": 20,
+    "instructions": "为评估集加一个无命中样例，对照召回结果和标注。验收：指出失败发生在检索阶段，并输出缺失证据对应的 ID。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-retrieval-eval"
     ]
   },
   {
     "id": "task-13",
     "planId": "week-2",
     "day": 5,
-    "title": "练习记录检索指标",
-    "kind": "CODE",
-    "minutes": 35,
-    "instructions": "保存 Recall@5、MRR 与耗时，再对比重排序配置。",
+    "title": "复习 RAG 迁移、评估与权限面试题",
+    "kind": "REVIEW",
+    "minutes": 25,
+    "instructions": "在面试题库回答向量索引迁移、分层评估和 RAG 文档权限隔离三道题。",
     "position": 12,
     "knowledgeIds": [
+      "embedding-basics",
+      "hybrid-search-acl-rag"
+    ]
+  },
+  {
+    "id": "python-week-2-day-5",
+    "planId": "week-2",
+    "day": 5,
+    "title": "用 Python 串起离线 RAG 检索",
+    "kind": "CODE",
+    "minutes": 30,
+    "instructions": "将切片、固定向量检索和评估组成脚本，用来源编号组装结果。验收：返回 Top-K 证据及出处，低于阈值时明确报告证据不足。",
+    "position": 100,
+    "knowledgeIds": [
+      "python-retrieval-eval"
+    ]
+  },
+  {
+    "id": "task-14",
+    "planId": "week-3",
+    "day": 1,
+    "title": "设计可校验的工具契约",
+    "kind": "CODE",
+    "minutes": 40,
+    "instructions": "定义只读版本查询工具的参数校验、超时控制和空结果契约。",
+    "position": 13,
+    "knowledgeIds": [
+      "tool-calling"
+    ]
+  },
+  {
+    "id": "task-15",
+    "planId": "week-3",
+    "day": 2,
+    "title": "理解 MCP 协议与 FastMCP Server",
+    "kind": "READ",
+    "minutes": 45,
+    "instructions": "梳理 MCP 的 Tools/Resources/Prompts 与 stdio/Streamable HTTP 传输差异。",
+    "position": 14,
+    "knowledgeIds": [
+      "mcp-protocol"
+    ]
+  },
+  {
+    "id": "task-16",
+    "planId": "week-3",
+    "day": 3,
+    "title": "用 Agent Skills 拆分 SOP 与脚本",
+    "kind": "CODE",
+    "minutes": 35,
+    "instructions": "把一段排查规范拆分为触发索引和按需加载的 SKILL.md，理解渐进式披露。",
+    "position": 15,
+    "knowledgeIds": [
+      "agent-skills"
+    ]
+  },
+  {
+    "id": "task-17",
+    "planId": "week-3",
+    "day": 4,
+    "title": "构建 LangGraph StateGraph 与 HITL",
+    "kind": "CODE",
+    "minutes": 55,
+    "instructions": "编写带 Checkpointer 与 interrupt() 人工审批节点的状态图，用离线 Mock 测试批准与拒绝两条路径。",
+    "position": 16,
+    "knowledgeIds": [
+      "langgraph-workflows"
+    ]
+  },
+  {
+    "id": "task-18",
+    "planId": "week-3",
+    "day": 5,
+    "title": "梳理记忆架构与 Harness / A2A",
+    "kind": "REVIEW",
+    "minutes": 50,
+    "instructions": "完成记忆压缩与防投毒设计，并对照 MCP、Skills、LangGraph、Deep Agents 与 A2A 的边界。",
+    "position": 17,
+    "knowledgeIds": [
+      "agent-memory",
+      "harness-deep-agents-a2a"
+    ]
+  },
+  {
+    "id": "task-19",
+    "planId": "week-4",
+    "day": 1,
+    "title": "实现 React 流式取消与 AG-UI 状态",
+    "kind": "CODE",
+    "minutes": 45,
+    "instructions": "基于 AbortController 与类型化 AgentEvent 处理思考态、工具进度和 HITL 审批卡片。",
+    "position": 18,
+    "knowledgeIds": [
+      "react-streaming",
+      "ag-ui-interaction"
+    ]
+  },
+  {
+    "id": "task-20",
+    "planId": "week-4",
+    "day": 2,
+    "title": "排查间接注入与沙箱隔离边界",
+    "kind": "READ",
+    "minutes": 45,
+    "instructions": "梳理间接 Prompt Injection、MCP Tool Poisoning 防护与微虚拟机/容器沙箱配置清单。",
+    "position": 19,
+    "knowledgeIds": [
+      "agent-security-sandbox"
+    ]
+  },
+  {
+    "id": "task-21",
+    "planId": "week-4",
+    "day": 3,
+    "title": "设计 OTel GenAI 追踪与轨迹评估",
+    "kind": "CODE",
+    "minutes": 45,
+    "instructions": "定义 gen_ai.* Span 属性、Trajectory 断言与 LLM-as-a-Judge 黄金评测门禁。",
+    "position": 20,
+    "knowledgeIds": [
       "observability"
+    ]
+  },
+  {
+    "id": "task-22",
+    "planId": "week-4",
+    "day": 4,
+    "title": "拆解企业技术支持 Agent 交付方案",
+    "kind": "CODE",
+    "minutes": 50,
+    "instructions": "串联混合检索、ACL、FastMCP、LangGraph HITL 与 OTel 观测，完成系统架构与验收清单。",
+    "position": 21,
+    "knowledgeIds": [
+      "technical-support-design"
+    ]
+  },
+  {
+    "id": "task-23",
+    "planId": "week-4",
+    "day": 5,
+    "title": "全链路模拟面试与项目复盘",
+    "kind": "REVIEW",
+    "minutes": 40,
+    "instructions": "准备 90 秒项目介绍，并完成面试题库中协议选型、状态机、注入防护与评估题。",
+    "position": 22,
+    "knowledgeIds": [
+      "agent-interview"
     ]
   }
 ]

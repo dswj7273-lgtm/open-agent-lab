@@ -1,6 +1,8 @@
 ## 用 dataclass 表达分类结果
 
-将 Java record 对应成不可变数据类。类型注解便于工具检查，运行时还需要显式验证外部 JSON。保存为 `structured.py`。
+将后端 DTO 对应成不可变数据类。类型注解便于工具检查，运行时还需要显式验证外部 JSON。保存为 `structured.py`。
+
+> 生产项目中通常使用 **Pydantic v2**（`BaseModel` + `model_validate_json`）或结构化输出 API 直接完成校验并自动生成 JSON Schema；本节先用标准库 `dataclass` 零依赖跑通核心逻辑。
 
 ~~~python
 import json

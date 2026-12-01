@@ -1,9 +1,9 @@
 [
   {
-    "id": "java-agent",
-    "title": "Java → Agent 全栈开发",
-    "audience": "Java 开发者",
-    "description": "从一次大模型调用出发，逐步完成可评估、可部署的 Agent 应用。",
+    "id": "python-agent",
+    "title": "后端 → Python Agent 全栈开发",
+    "audience": "后端 / Java 开发者",
+    "description": "从大模型与上下文工程出发，掌握 Python 工程速通、现代 RAG、MCP、LangGraph、Harness、安全与观测评估。",
     "position": 0,
     "published": true
   }

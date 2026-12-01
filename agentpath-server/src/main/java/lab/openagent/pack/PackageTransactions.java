@@ -34,7 +34,7 @@ class PackageTransactions {
         if (existing.isPresent()) {
             var current = existing.get();
             int order = compareVersions(manifest.version(), (String) current.get("version"));
-            if (bootstrap || (order == 0 && digest.equals(current.get("digest")))) {
+            if ((bootstrap && order <= 0) || (order == 0 && digest.equals(current.get("digest")))) {
                 return log(manifest, "SKIPPED", "该版本已安装");
             }
             if (order <= 0) {
@@ -70,9 +70,11 @@ class PackageTransactions {
         log(manifest, "FAILED", message);
     }
 
-    boolean isInstalled(String packageId) {
-        return jdbc.sql("SELECT EXISTS (SELECT 1 FROM resource_package WHERE id = :id)")
-            .param("id", packageId).query(Boolean.class).single();
+    boolean needsBootstrap(String packageId, String version) {
+        return jdbc.sql("SELECT version FROM resource_package WHERE id = :id")
+            .param("id", packageId).query(String.class).optional()
+            .map(installed -> compareVersions(version, installed) > 0)
+            .orElse(true);
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)

@@ -2,9 +2,10 @@
 
 Embedding 模型把文本表示成定长向量。检索器可用相似度把语义接近的文本排在前面。入库和查询使用同一模型及相同的文本预处理约定。切换模型时提前计划重建向量索引。
 
-~~~java
-float[] vector = embeddingModel.embed("Java 内存溢出如何排查");
-System.out.println("向量维度：" + vector.length);
+~~~python
+# 生产环境接入真实 Embedding 模型（或本地 SentenceTransformers / OpenAI 兼容接口）
+vector = embedding_client.embed("数据库连接池耗尽如何排查")
+print("向量维度：", len(vector))
 ~~~
 
 ### 余弦相似度
@@ -22,7 +23,3 @@ $$
 ## 面试复盘
 
 如果升级向量模型，新旧向量的维数相同，是否可以直接混用？解释答案并给出平滑迁移步骤。
-
-## 参考资料
-
-- [Spring AI Embedding Model](https://docs.spring.io/spring-ai/reference/api/embeddings.html)

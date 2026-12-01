@@ -1,11 +1,11 @@
 [
   {
     "id": "tokens",
-    "title": "Token、上下文窗口与输出上限有什么关系？",
+    "title": "Token、上下文窗口、输出上限与思考预算有什么关系？",
     "category": "LLM",
     "difficulty": "BASIC",
-    "answer": "Token 是模型输入和输出的计量单位。上下文窗口约束推理时可利用的序列长度，应用应按服务契约为输出预留空间，并对输入做截断或摘要。输出上限可以控制成本和延迟。",
-    "shortAnswer": "Token 是计量单位，上下文窗口是容量，输出上限约束本次生成。",
+    "answer": "Token 是模型输入和输出的计量单位。上下文窗口约束单次推理可用的总容量，必须同时为输入消息、推理模型的思考 Token（Thinking Budget）和最终可见输出预留空间。合理控制思考深度和输出上限，可以显著降低首字延迟（TTFT）与成本。",
+    "shortAnswer": "输入、思考预算和可见输出共享上下文窗口，需提前预留空间并按任务难度调优。",
     "knowledgeIds": [
       "llm-and-tokens"
     ]
@@ -15,21 +15,21 @@
     "title": "如何验证 Prompt 的修改没有导致回归？",
     "category": "LLM",
     "difficulty": "INTERMEDIATE",
-    "answer": "建立覆盖正常、边界及异常输入的评估集，固定模型和采样设置，比较格式通过率、业务准确率与失败案例。",
-    "shortAnswer": "固定数据集和模型参数，按可复现指标比较版本。",
+    "answer": "建立覆盖正常、边界及异常输入的黄金评估集，固定模型版本与采样参数，用确定性校验（JSON Schema/字段枚举）加业务准确率（或 LLM-as-a-Judge）对比新旧版本的通过率与失败案例。",
+    "shortAnswer": "固定数据集和模型参数，按可复现指标对比版本。",
     "knowledgeIds": [
       "prompt-design"
     ]
   },
   {
-    "id": "chat-client",
-    "title": "结构化输出成功后还需要哪些验证？",
-    "category": "Spring AI",
+    "id": "structured-output",
+    "title": "结构化输出解析成功后还需要哪些验证？",
+    "category": "Python",
     "difficulty": "BASIC",
-    "answer": "解析成功仅代表结构可读取。应用还需要校验必填字段、业务枚举、数值范围和权限约束，处理空结果并保留诊断信息。",
-    "shortAnswer": "校验必填字段、业务规则和权限，对失败提供可观测的反馈。",
+    "answer": "JSON 反序列化或 Pydantic 解析成功只说明结构合法。应用仍需在边界层校验业务枚举组合、数值范围、外键是否存在以及当前用户权限，并对空结果或业务冲突保留脱敏后的诊断信息。",
+    "shortAnswer": "校验业务规则、外部引用与权限边界，不能只信 JSON 格式合法。",
     "knowledgeIds": [
-      "spring-ai-chatclient"
+      "python-structured-output"
     ]
   },
   {
@@ -37,8 +37,8 @@
     "title": "切换 Embedding 模型时如何迁移向量索引？",
     "category": "RAG",
     "difficulty": "INTERMEDIATE",
-    "answer": "使用新模型为原始内容重建新索引。体积允许时并行运行并评估召回，切换查询模型与索引路由，保留旧索引做回滚。",
-    "shortAnswer": "双索引重算，评估后同步切换查询模型和向量索引。",
+    "answer": "不同模型的向量空间互不兼容，即使维度相同也不能混用。应使用新模型为原始内容全量重建新索引，通过双索引并行对比 Recall/MRR 达标后，再同步切换查询模型与索引路由，并保留旧索引用于回滚。",
+    "shortAnswer": "双索引重算，评估达标后同步切换查询模型与向量索引。",
     "knowledgeIds": [
       "embedding-basics"
     ]
@@ -48,8 +48,8 @@
     "title": "为什么要分别评估检索和生成？",
     "category": "RAG",
     "difficulty": "INTERMEDIATE",
-    "answer": "检索评估检查候选证据是否存在和排序是否正确。生成评估检查是否利用了证据以及回答是否可追溯。分层指标可以定位片段缺失还是生成阶段遗漏。",
-    "shortAnswer": "分别衡量证据覆盖和回答可信度，便于定位失败节点。",
+    "answer": "检索评估（Recall@K、MRR）检查正确证据是否被召回并排在前面；生成评估检查模型是否忠实利用了证据而非编造。分层指标可以快速定位问题是出在切分/召回阶段，还是生成阶段遗漏了上下文。",
+    "shortAnswer": "分别衡量证据覆盖和回答忠实度，便于定位失败节点。",
     "knowledgeIds": [
       "retrieval-evaluation"
     ]
@@ -59,21 +59,114 @@
     "title": "工具参数由谁校验，如何处理工具失败？",
     "category": "Agent",
     "difficulty": "INTERMEDIATE",
-    "answer": "应用按工具契约校验参数和访问范围。调用应有明确的超时与次数上限，失败返回结构化信息。工作流选择停止、重试或返回需要补充的信息。",
-    "shortAnswer": "应用校验，按有界重试和错误契约收敛。",
+    "answer": "应用层（而非模型）负责校验工具名称、Pydantic 参数边界、租户权限和调用预算。工具执行必须设置明确超时与最大重试次数，失败时返回结构化错误摘要，由工作流决定重试、降级或向用户澄清。",
+    "shortAnswer": "应用层强校验，配合超时、有界重试与结构化错误收敛。",
     "knowledgeIds": [
       "tool-calling"
     ]
   },
   {
     "id": "sse-errors",
-    "title": "SSE 流开始发送后如何报告生成错误？",
-    "category": "Java",
+    "title": "FastAPI SSE 流开始发送后如何报告生成错误？",
+    "category": "Python",
     "difficulty": "INTERMEDIATE",
-    "answer": "流开始后 HTTP 状态通常已经发送。服务用协议定义的错误事件传递错误类型，应用停止拼接增量并进入失败状态。",
-    "shortAnswer": "用流内错误事件描述错误，结束流并更新客户端状态。",
+    "answer": "流开始输出后 HTTP 200 状态头已经发给客户端，无法再改为 500。服务端应通过协议约定的错误事件（如 event: error）传递错误类型并结束流，同时在用户断开连接时及时取消上游模型/工具任务。",
+    "shortAnswer": "用流内 error 事件通知客户端收敛状态，并传播客户端取消信号。",
     "knowledgeIds": [
-      "streaming-sse"
+      "fastapi-streaming-sse"
+    ]
+  },
+  {
+    "id": "context-caching",
+    "title": "Context Engineering 中如何利用 Prompt Caching 降本提速？",
+    "category": "LLM",
+    "difficulty": "INTERMEDIATE",
+    "answer": "Prompt Caching 依赖请求前缀的精确字节/Token 一致性。工程上应把静态 System Prompt、排序稳定的工具定义和长期不变的参考规范放在消息最前端，把动态检索证据和最新对话轮次追加在尾部；避免在系统提示词开头插入实时时间戳或随机请求 ID。",
+    "shortAnswer": "保持 System 与工具定义前缀绝对稳定，动态内容只放在消息尾部。",
+    "knowledgeIds": [
+      "context-engineering"
+    ]
+  },
+  {
+    "id": "mcp-vs-skills-vs-a2a",
+    "title": "MCP、Agent Skills 与 A2A 分别解决什么问题？",
+    "category": "Agent",
+    "difficulty": "INTERMEDIATE",
+    "answer": "三者位于正交层级：MCP 是垂直连接层，标准化单个 Agent 如何安全访问外部工具与数据源；Agent Skills（SKILL.md）是过程与方法论层，沉淀领域的 SOP、脚本和触发条件并支持渐进式加载；A2A 是水平协作层，让不同框架或团队的异构 Agent 通过 AgentCard 发现能力并委派长任务。",
+    "shortAnswer": "MCP 垂直连工具，Skills 管 SOP 与渐进披露，A2A 水平连异构 Agent。",
+    "knowledgeIds": [
+      "mcp-protocol",
+      "agent-skills",
+      "harness-deep-agents-a2a"
+    ]
+  },
+  {
+    "id": "langgraph-vs-native",
+    "title": "什么时候手写原生 Agent Loop，什么时候上 LangGraph 或 Deep Agents？",
+    "category": "Agent",
+    "difficulty": "INTERMEDIATE",
+    "answer": "简单 1–3 步工具调用或轻量接口，用 40 行原生 Python 循环配合官方 SDK 足够轻量可控；当业务需要长周期断点续跑、interrupt() 人工审批暂停恢复、复杂有环状态流转或 Subgraph 协作时，选用 LangGraph；需要 20 步以上自主研究、虚拟文件系统卸载上下文和 Todo 规划时，再采用 Deep Agents/Harness 模式。",
+    "shortAnswer": "轻量用原生 Loop，复杂有环与 HITL 持久化选 LangGraph，长周期自主任务用 Harness。",
+    "knowledgeIds": [
+      "native-agent-loop",
+      "langgraph-workflows",
+      "harness-deep-agents-a2a"
+    ]
+  },
+  {
+    "id": "hitl-and-checkpoint",
+    "title": "LangGraph 如何实现人工审批（HITL）与服务重启后的断点续跑？",
+    "category": "Agent",
+    "difficulty": "INTERMEDIATE",
+    "answer": "LangGraph 将每步节点执行后的状态快照保存到持久化 Checkpointer（如 PostgresSaver）并绑定 thread_id。当高风险节点调用 interrupt() 时图会挂起并返回审批载荷；前端收集用户批准/拒绝决策后，用相同的 thread_id 传入 Command(resume=...) 即可从中断节点精确恢复，即使期间后端进程重启也不丢失状态。",
+    "shortAnswer": "依靠 Checkpointer + thread_id 持久化状态快照，interrupt() 挂起、Command(resume) 恢复。",
+    "knowledgeIds": [
+      "langgraph-workflows",
+      "ag-ui-interaction"
+    ]
+  },
+  {
+    "id": "rag-acl-security",
+    "title": "企业级 RAG 如何避免不同权限的用户召回越权文档？",
+    "category": "RAG",
+    "difficulty": "INTERMEDIATE",
+    "answer": "必须在向量检索和关键词检索阶段执行检索前过滤（Pre-filtering）：在数据库查询条件中直接带入由后端鉴权服务注入的 tenant_id 与 allowed_roles，决不允许先召回全局 Top-K 再过滤，也不允许把无权片段送进模型上下文指望 Prompt 约束保密。",
+    "shortAnswer": "由应用层注入租户与角色条件做检索前过滤，禁止无权切片进入模型上下文。",
+    "knowledgeIds": [
+      "hybrid-search-acl-rag"
+    ]
+  },
+  {
+    "id": "prompt-injection-defense",
+    "title": "如何防御来自 RAG 文档或外部网页的间接 Prompt Injection？",
+    "category": "安全",
+    "difficulty": "ADVANCED",
+    "answer": "模型本身无法从 Token 层面区分系统指令与外部数据，因此不能只靠提示词提醒。需要纵深防御：1) 遵循最小权限原则，不给读外部内容的节点直接挂载高危写工具；2) 高风险操作强制通过应用层权限校验 + HITL 人工确认；3) 引入输入/输出 Guardrails 拦截异常外传行为，并把代码/命令行执行隔离在容器或微虚拟机沙箱中。",
+    "shortAnswer": "靠最小权限、HITL 审批硬门禁、Guardrails 检测与执行沙箱做纵深防御，而非单靠 Prompt。",
+    "knowledgeIds": [
+      "agent-security-sandbox"
+    ]
+  },
+  {
+    "id": "memory-architecture",
+    "title": "Agent 的短期记忆与长期记忆如何分层，如何防止记忆投毒？",
+    "category": "Agent",
+    "difficulty": "ADVANCED",
+    "answer": "短期工作记忆保存单次线程状态与近期对话，接近预算时采用结构化 Compaction 摘要并保留原始日志按需检索；长期记忆跨会话存储用户偏好与经验，需通过 memory_search 工具按需召回。防投毒必须强制绑定应用层鉴权后的 (tenant_id, user_id) 隔离空间，并对写入长期记忆的内容做白名单校验，禁止直接写入未清洗的外部文档指令。",
+    "shortAnswer": "短期靠窗口与摘要压缩，长期靠按需召回；用强制租户隔离与写入校验防记忆投毒。",
+    "knowledgeIds": [
+      "agent-memory"
+    ]
+  },
+  {
+    "id": "agent-eval-otel",
+    "title": "除了回答好不好，生产级 Agent 还要做哪些可观测与评估？",
+    "category": "工程化",
+    "difficulty": "INTERMEDIATE",
+    "answer": "可观测性应遵循 OpenTelemetry GenAI 语义约定（gen_ai.*），记录 Agent Run、LLM Span 与 Tool Span 的延迟、缓存命中与脱敏轨迹，并设置 Token 预算熔断与大小模型路由。评估需覆盖确定性契约校验、Trajectory 工具调用轨迹评估，以及接入 CI/CD 回归门禁的 LLM-as-a-Judge 忠实度评分。",
+    "shortAnswer": "接入 OTel gen_ai.* 链路追踪与 FinOps，结合契约断言、轨迹评估和 LLM-as-a-Judge 回归门禁。",
+    "knowledgeIds": [
+      "observability"
     ]
   }
 ]
