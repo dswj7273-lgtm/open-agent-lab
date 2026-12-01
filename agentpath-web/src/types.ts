@@ -48,6 +48,20 @@ export type PackageIndex = {
   installed: { id: string; name: string; version: string; edition: string; description: string; installedAt: string }[]
   history: { id: number; packageId?: string; version?: string; status: string; message: string; createdAt: string }[]
 }
+export type PythonRunResult = {
+  exitCode: number
+  stdout: string
+  stderr: string
+  durationMs: number
+  timedOut: boolean
+  truncated: boolean
+  pythonVersion?: string
+}
+export type PythonRunnerStatus = {
+  available: boolean
+  version: string
+  timeoutSeconds: number
+}
 
 export const difficultyLabels: Record<Difficulty, string> = { BASIC: '入门', INTERMEDIATE: '进阶', ADVANCED: '高级' }
 export const taskLabels: Record<TaskKind, string> = { READ: '知识学习', CODE: '代码实战', REVIEW: '复习巩固' }

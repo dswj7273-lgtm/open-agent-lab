@@ -1,6 +1,6 @@
 import {
   ArrowDownToLine, ArrowLeft, ArrowRight, BookOpen, Bookmark, CalendarDays, ChevronRight, CircleCheck,
-  Clock3, CodeXml, FolderOpen, ListTree, Map as MapIcon, NotebookPen, Search, SlidersHorizontal,
+  Clock3, CodeXml, FolderOpen, ListTree, Map as MapIcon, NotebookPen, Search, SlidersHorizontal, Terminal,
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
@@ -9,6 +9,7 @@ import { Markdown } from './components/markdown'
 import { Empty, ErrorState, formatDate, Loading, PageTitle, PanelTitle } from './components/ui'
 import { useWorkspace } from './context'
 import { DifficultyChip, LessonStatus, TaskRow } from './dashboard'
+import { LessonCodePanel } from './playground'
 import type { Lesson, LessonDetails, Progress, RoadmapTree, Schedule } from './types'
 
 export function RoadmapPage() {
@@ -150,6 +151,7 @@ function LessonView({ lesson, refresh }: { lesson: LessonDetails; refresh: () =>
   const [saving, setSaving] = useState(false)
   const [changing, setChanging] = useState(false)
   const [bookmarking, setBookmarking] = useState(false)
+  const [coding, setCoding] = useState(false)
   const [toc, setToc] = useState<{ id: string; title: string; depth: number }[]>([])
   const [activeHeading, setActiveHeading] = useState('')
   const article = useRef<HTMLDivElement>(null)
@@ -214,7 +216,7 @@ function LessonView({ lesson, refresh }: { lesson: LessonDetails; refresh: () =>
     <div className="article-bread"><Link to="/knowledge"><ArrowLeft size={15} /> 知识点库</Link>
       {breadcrumb && <><ChevronRight size={14} /><Link to="/roadmap">{breadcrumb.stageTitle}</Link><ChevronRight size={14} /><span>{breadcrumb.chapterTitle}</span></>}
     </div>
-    <div className="article-layout">
+    <div className={'article-layout' + (coding ? ' coding-split' : '')}>
       <div className="article-main">
         <header className="article-heading">
           <div className="tag-row"><DifficultyChip level={lesson.difficulty} />{lesson.tags.map(tag => <span className="chip neutral" key={tag}>{tag}</span>)}</div>
@@ -228,6 +230,9 @@ function LessonView({ lesson, refresh }: { lesson: LessonDetails; refresh: () =>
             <button className={tab === 'notes' ? 'selected' : ''} aria-pressed={tab === 'notes'} onClick={() => setParams({ tab: 'notes' })}><NotebookPen size={17} /> 我的笔记</button>
           </div>
           <div className="article-actions">
+            <button type="button" className={'button small ' + (coding ? 'primary' : 'secondary')} onClick={() => setCoding(current => !current)}>
+              <Terminal size={15} /> {coding ? '收起代码区' : '手写代码'}
+            </button>
             <button className={'icon-button' + (lesson.bookmarked ? ' is-bookmarked' : '')} aria-label={lesson.bookmarked ? '取消收藏' : '收藏知识点'} disabled={bookmarking} onClick={toggleBookmark}><Bookmark size={19} fill={lesson.bookmarked ? 'currentColor' : 'none'} /></button>
             <button className="icon-button" aria-label="导出 Markdown" onClick={() => saveFile(new Blob([lesson.markdown], { type: 'text/markdown;charset=utf-8' }), lesson.id + '.md')}><ArrowDownToLine size={18} /></button>
           </div>
@@ -249,12 +254,16 @@ function LessonView({ lesson, refresh }: { lesson: LessonDetails; refresh: () =>
           {note.trim() && <div className="panel note-preview"><h2>预览</h2><Markdown source={note} /></div>}
         </form>}
       </div>
-      <aside className="article-sidebar">
-        {tab === 'article' && toc.length > 0 && <nav aria-label="文档目录"><h2><ListTree size={17} /> 本页目录</h2>
-          {toc.map(item => <a className={item.depth >= 3 ? 'nested' : ''} key={item.id} aria-current={activeHeading === item.id ? 'location' : undefined} href={'#' + item.id}>{item.title}</a>)}</nav>}
-        {related.length > 0 && <div className="related-articles"><h2><BookOpen size={16} /> 关联知识</h2>
-          {related.map(item => <Link key={item.id} to={'/knowledge/' + item.id}>{item.title}<ChevronRight size={14} /></Link>)}</div>}
-      </aside>
+      {coding ? (
+        <LessonCodePanel lessonId={lesson.id} lessonTitle={lesson.title} onClose={() => setCoding(false)} />
+      ) : (
+        <aside className="article-sidebar">
+          {tab === 'article' && toc.length > 0 && <nav aria-label="文档目录"><h2><ListTree size={17} /> 本页目录</h2>
+            {toc.map(item => <a className={item.depth >= 3 ? 'nested' : ''} key={item.id} aria-current={activeHeading === item.id ? 'location' : undefined} href={'#' + item.id}>{item.title}</a>)}</nav>}
+          {related.length > 0 && <div className="related-articles"><h2><BookOpen size={16} /> 关联知识</h2>
+            {related.map(item => <Link key={item.id} to={'/knowledge/' + item.id}>{item.title}<ChevronRight size={14} /></Link>)}</div>}
+        </aside>
+      )}
     </div>
   </div>
 }

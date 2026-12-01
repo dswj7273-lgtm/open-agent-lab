@@ -1,7 +1,7 @@
 import {
   ArrowRight, BookOpen, Bookmark, CalendarDays, ChartNoAxesColumnIncreasing, ChevronDown, ChevronRight,
   CircleHelp, FolderKanban, LayoutDashboard, LogOut, Map, Menu, Moon, NotebookPen, PackageOpen,
-  PanelLeftClose, PanelLeftOpen, Search, Settings2, SquarePen, Sun, X,
+  PanelLeftClose, PanelLeftOpen, Search, Settings2, SquarePen, Sun, Terminal, X,
 } from 'lucide-react'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
@@ -17,6 +17,7 @@ const learning = [
   { to: '/knowledge', label: '知识点库', icon: BookOpen },
 ]
 const practice = [
+  { to: '/playground', label: 'Python 实验室', icon: Terminal },
   { to: '/projects', label: '项目实战', icon: FolderKanban },
   { to: '/interview', label: '面试题库', icon: CircleHelp },
 ]

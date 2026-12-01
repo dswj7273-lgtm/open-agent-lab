@@ -19,6 +19,7 @@ const Projects = lazy(() => import('./practice').then(module => ({ default: modu
 const ProjectPage = lazy(() => import('./practice').then(module => ({ default: module.ProjectPage })))
 const Interview = lazy(() => import('./practice').then(module => ({ default: module.Interview })))
 const Statistics = lazy(() => import('./practice').then(module => ({ default: module.Statistics })))
+const PlaygroundPage = lazy(() => import('./playground').then(module => ({ default: module.PlaygroundPage })))
 const AdminPage = lazy(() => import('./admin').then(module => ({ default: module.AdminPage })))
 const ResourcePage = lazy(() => import('./admin').then(module => ({ default: module.ResourcePage })))
 
@@ -100,6 +101,7 @@ function App() {
           <Route path="study" element={<StudyPage />} />
           <Route path="knowledge" element={<KnowledgePage />} />
           <Route path="knowledge/:id" element={<LessonPage />} />
+          <Route path="playground" element={<PlaygroundPage />} />
           <Route path="projects" element={<Projects />} />
           <Route path="projects/:id" element={<ProjectPage />} />
           <Route path="interview" element={<Interview />} />
@@ -170,12 +172,12 @@ function AuthScreen({ theme, toggleTheme, enter }: { theme: Theme; toggleTheme: 
           </form>
         </>}
       </div>
-      <span className="auth-footer">面向 Java 开发者的开源 Agent 学习与实战平台</span>
+      <span className="auth-footer">面向后端开发者的开源 Python Agent 学习与实战平台</span>
     </section>
-    <section className="auth-hero" aria-label="From Java Developer to Agent Engineer">
-      <div className="auth-statement"><h2>From Java Developer<br /><em>to Agent Engineer.</em></h2></div>
+    <section className="auth-hero" aria-label="From Backend Developer to Agent Engineer">
+      <div className="auth-statement"><h2>From Backend Developer<br /><em>to Agent Engineer.</em></h2></div>
       <HeroArt />
-      <div className="auth-subjects"><span>Spring AI</span><span>RAG</span><span>Agent</span></div>
+      <div className="auth-subjects"><span>Python</span><span>RAG</span><span>LangGraph</span><span>MCP</span></div>
     </section>
   </main>
 }

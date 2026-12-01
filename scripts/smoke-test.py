@@ -119,7 +119,7 @@ def exercise(platform):
     assert platform.call("/auth/login", "POST", dict(ACCOUNT, password="wrong-pass"), expected=401)
     platform.call("/auth/setup", "POST", setup, expected=409)
     start = platform.call("/dashboard")
-    assert start["total"] == 19 and start["completed"] == 0 and len(start["todayTasks"]) == 5
+    assert start["total"] == 29 and start["completed"] == 0 and len(start["todayTasks"]) == 5
     assert any(task["id"] == "python-week-1-day-1" for task in start["todayTasks"])
     plans = platform.call("/study")["plans"]
     for week in (1, 2):
@@ -133,9 +133,17 @@ def exercise(platform):
     assert next(task for task in platform.call("/dashboard")["todayTasks"]
                 if task["id"] == "python-week-1-day-1")["completed"]
     platform.call("/me/tasks/python-week-1-day-1", "PUT", {"completed": False})
-    assert len(platform.call("/roadmaps/java-agent")["stages"]) == 8
+    assert len(platform.call("/roadmaps/python-agent")["stages"]) == 8
     assert platform.call("/knowledge?q=" + quote("归一化"))
     assert platform.call("/openapi")["paths"]["/api/knowledge"]
+    assert platform.call("/playground/python/status")["available"]
+    py_ok = platform.call("/playground/python", "POST", {
+        "code": "import os\nfrom helper import add\nprint(add(1, 2), 'SAFE' if os.environ.get('DATABASE_PASSWORD') is None else 'LEAK')",
+        "files": {"helper.py": "def add(a, b):\n    return a + b\n"},
+    })
+    assert py_ok["exitCode"] == 0 and "3 SAFE" in py_ok["stdout"]
+    py_err = platform.call("/playground/python", "POST", {"code": "def broken(:"})
+    assert py_err["exitCode"] != 0 and py_err["stderr"]
 
     platform.call("/me/knowledge/" + LESSON + "/progress", "PUT", {"status": "COMPLETED"})
     platform.call("/me/knowledge/" + LESSON + "/note", "PUT", {"markdown": NOTE})
