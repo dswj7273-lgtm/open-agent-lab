@@ -7,6 +7,8 @@ services:
       POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-local-database-only}
     volumes:
       - db-data:/var/lib/postgresql/data
+    ports:
+      - "${DATABASE_BIND_ADDRESS:-127.0.0.1}:${DATABASE_PORT:-5432}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U open_agent_lab -d open_agent_lab"]
       interval: 5s
