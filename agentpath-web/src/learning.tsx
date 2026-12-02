@@ -1,6 +1,7 @@
 import {
   ArrowDownToLine, ArrowLeft, ArrowRight, BookOpen, Bookmark, CalendarDays, ChevronRight, CircleCheck,
-  Clock3, CodeXml, FolderOpen, ListTree, Map as MapIcon, NotebookPen, Search, SlidersHorizontal, Terminal,
+  Clock3, CodeXml, FolderOpen, ListTree, Map as MapIcon, NotebookPen, PanelRightClose, PanelRightOpen, Search,
+  SlidersHorizontal, Terminal,
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
@@ -152,6 +153,7 @@ function LessonView({ lesson, refresh }: { lesson: LessonDetails; refresh: () =>
   const [changing, setChanging] = useState(false)
   const [bookmarking, setBookmarking] = useState(false)
   const [coding, setCoding] = useState(false)
+  const [tocCollapsed, setTocCollapsed] = useState(() => localStorage.getItem('oal-toc') === 'collapsed')
   const [toc, setToc] = useState<{ id: string; title: string; depth: number }[]>([])
   const [activeHeading, setActiveHeading] = useState('')
   const article = useRef<HTMLDivElement>(null)
@@ -209,14 +211,23 @@ function LessonView({ lesson, refresh }: { lesson: LessonDetails; refresh: () =>
     finally { setBookmarking(false) }
   }
 
+  function toggleToc() {
+    setTocCollapsed(current => {
+      const next = !current
+      localStorage.setItem('oal-toc', next ? 'collapsed' : 'expanded')
+      return next
+    })
+  }
+
   const prereqs = lesson.relations.filter(item => item.kind === 'PREREQUISITE')
   const related = lesson.relations.filter(item => item.kind === 'RELATED')
+  const hasSidebar = (tab === 'article' && toc.length > 0) || related.length > 0
   const codeCount = useMemo(() => (lesson.markdown.match(/^(?:```|~~~)(?:java|typescript|js|python|bash)\s*$/gim) || []).length, [lesson.markdown])
   return <div className="page article-page">
     <div className="article-bread"><Link to="/knowledge"><ArrowLeft size={15} /> 知识点库</Link>
       {breadcrumb && <><ChevronRight size={14} /><Link to="/roadmap">{breadcrumb.stageTitle}</Link><ChevronRight size={14} /><span>{breadcrumb.chapterTitle}</span></>}
     </div>
-    <div className={'article-layout' + (coding ? ' coding-split' : '')}>
+    <div className={'article-layout' + (coding ? ' coding-split' : (!hasSidebar || tocCollapsed) ? ' toc-collapsed' : '')}>
       <div className="article-main">
         <header className="article-heading">
           <div className="tag-row"><DifficultyChip level={lesson.difficulty} />{lesson.tags.map(tag => <span className="chip neutral" key={tag}>{tag}</span>)}</div>
@@ -233,6 +244,11 @@ function LessonView({ lesson, refresh }: { lesson: LessonDetails; refresh: () =>
             <button type="button" className={'button small ' + (coding ? 'primary' : 'secondary')} onClick={() => setCoding(current => !current)}>
               <Terminal size={15} /> {coding ? '收起代码区' : '手写代码'}
             </button>
+            {!coding && hasSidebar && (
+              <button type="button" className="icon-button" aria-label={tocCollapsed ? '展开目录' : '收起目录'} title={tocCollapsed ? '展开目录' : '收起目录'} aria-expanded={!tocCollapsed} onClick={toggleToc}>
+                {tocCollapsed ? <PanelRightOpen size={18} /> : <PanelRightClose size={18} />}
+              </button>
+            )}
             <button className={'icon-button' + (lesson.bookmarked ? ' is-bookmarked' : '')} aria-label={lesson.bookmarked ? '取消收藏' : '收藏知识点'} disabled={bookmarking} onClick={toggleBookmark}><Bookmark size={19} fill={lesson.bookmarked ? 'currentColor' : 'none'} /></button>
             <button className="icon-button" aria-label="导出 Markdown" onClick={() => saveFile(new Blob([lesson.markdown], { type: 'text/markdown;charset=utf-8' }), lesson.id + '.md')}><ArrowDownToLine size={18} /></button>
           </div>
@@ -256,14 +272,18 @@ function LessonView({ lesson, refresh }: { lesson: LessonDetails; refresh: () =>
       </div>
       {coding ? (
         <LessonCodePanel lessonId={lesson.id} lessonTitle={lesson.title} onClose={() => setCoding(false)} />
-      ) : (
+      ) : (hasSidebar && !tocCollapsed && (
         <aside className="article-sidebar">
-          {tab === 'article' && toc.length > 0 && <nav aria-label="文档目录"><h2><ListTree size={17} /> 本页目录</h2>
+          {tab === 'article' && toc.length > 0 && <nav aria-label="文档目录">
+            <div className="sidebar-heading">
+              <h2><ListTree size={17} /> 本页目录</h2>
+              <button type="button" className="icon-button" aria-label="收起目录" title="收起目录" onClick={toggleToc}><PanelRightClose size={15} /></button>
+            </div>
             {toc.map(item => <a className={item.depth >= 3 ? 'nested' : ''} key={item.id} aria-current={activeHeading === item.id ? 'location' : undefined} href={'#' + item.id}>{item.title}</a>)}</nav>}
           {related.length > 0 && <div className="related-articles"><h2><BookOpen size={16} /> 关联知识</h2>
             {related.map(item => <Link key={item.id} to={'/knowledge/' + item.id}>{item.title}<ChevronRight size={14} /></Link>)}</div>}
         </aside>
-      )}
+      ))}
     </div>
   </div>
 }
